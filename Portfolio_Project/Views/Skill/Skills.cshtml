@@ -1,0 +1,93 @@
+﻿@model List<Skills>
+@{
+    ViewData["Title"] = "Yeteneklerim";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<div class="mb-6 flex justify-between items-center">
+    <a href="/Skill/CreateSkill" class="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg shadow-sm transition-all duration-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" /></svg>
+        Yeni Yetenek Ekle
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+    <table class="w-full text-left border-collapse table-fixed">
+        <thead>
+            <tr class="bg-gray-50/50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <th class="p-4 w-1/12">#</th>
+                <th class="p-4 w-1/2">Yetenek / Teknoloji</th>
+                <th class="p-4 w-1/4">Durum</th>
+                <th class="p-4 text-center w-1/6">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-100 text-sm text-gray-700">
+            @if (Model != null && Model.Any())
+            {
+                int count = 0;
+                @foreach (var item in Model)
+                {
+                    count++;
+                    <tr class="hover:bg-gray-50/50 transition-colors">
+                        <td class="p-4 font-medium text-gray-400">@count</td>
+                        <td class="p-4 font-semibold text-gray-900 break-words">@item.Name</td>
+                        <td class="p-4">
+                            @if (item.IsActive)
+                            {
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-100">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Aktif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-100">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                    Pasif
+                                </span>
+                            }
+                        </td>
+                        <td class="p-4">
+                            <div class="flex items-center justify-center gap-2">
+                                <a href="/Skill/UpdateSkill/@item.Id" class="px-3 py-1.5 text-xs font-medium text-sky-700 bg-sky-50 hover:bg-sky-100 rounded-lg transition-colors">
+                                    Güncelle
+                                </a>
+                                <!-- onclick icerisindeki fonksiyon ismi kucuk d yapildi -->
+                                <button type="button" onclick="deleteSkill(@item.Id)" class="px-3 py-1.5 text-xs font-medium text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg transition-colors cursor-pointer">
+                                    Sil
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="p-8 text-center text-gray-400">
+                        Henüz eklenmiş bir yetenek bulunmuyor.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function deleteSkill(id) {
+        Swal.fire({
+            title: "Yeteneği Silmek İstediğinize Emin Misiniz?",
+            text: "Bu işlemi geri alamazsınız!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#e11d48",
+            cancelButtonColor: "#6b7280",
+            confirmButtonText: "Evet, Sil!",
+            cancelButtonText: "İptal"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/Skill/DeleteSkill/" + id;
+            }
+        });
+    }
+</script>

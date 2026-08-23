@@ -1,0 +1,55 @@
+﻿@model Experience
+@{
+	ViewData["Title"] = "Deneyim Güncelle";
+	Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<div class="max-w-3xl mx-auto">
+	<div class="mb-6">
+		<h2 class="text-2xl font-bold text-gray-800">Deneyim Güncelle</h2>
+		<p class="text-sm text-gray-500">Mevcut deneyim bilgilerinizi aşağıdan düzenleyebilirsiniz.</p>
+	</div>
+
+	<div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+		<form method="post" action="/Experience/UpdateExperience" class="space-y-4">
+
+			<input type="hidden" asp-for="Id" />
+
+			<div>
+				<label class="block text-sm font-medium text-gray-700 mb-1">Pozisyon</label>
+				<input type="text" asp-for="Title" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="Örn: Senior Full Stack Developer" required />
+			</div>
+
+			<div>
+				<label class="block text-sm font-medium text-gray-700 mb-1">Şirket</label>
+				<input type="text" asp-for="Company" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="Örn: Apple" required />
+			</div>
+
+			<div class="grid grid-cols-2 gap-4">
+				<div>
+					<label class="block text-sm font-medium text-gray-700 mb-1">Başlangıç Tarihi</label>
+					<input type="text" asp-for="StartYear" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="Örn: 2023" required />
+				</div>
+				<div>
+					<label class="block text-sm font-medium text-gray-700 mb-1">Bitiş Tarihi</label>
+					<input type="text" asp-for="EndYear" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" placeholder="Örn: Devam Ediyor veya 2024" required />
+				</div>
+			</div>
+
+			<div>
+				<label class="block text-sm font-medium text-gray-700 mb-1">Açıklama</label>
+				<textarea asp-for="Descrition" rows="4" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm resize-none" placeholder="Hakkındaki bilgiler..."></textarea>
+			</div>
+
+			<div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+				<a href="/Experience/Index" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+					İptal
+				</a>
+				<button type="submit" class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all duration-200">
+					Kayıtları Güncelle
+				</button>
+			</div>
+
+		</form>
+	</div>
+</div>

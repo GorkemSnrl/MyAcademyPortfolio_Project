@@ -1,0 +1,58 @@
+﻿@{
+Layout = null;
+}
+
+<!DOCTYPE html>
+<html class="light" lang="tr">
+@await Component.InvokeAsync("_AdminLayoutHead")
+<body class="bg-light text-dark">
+    <!-- SideNavBar -->
+    @await Component.InvokeAsync("_AdminLayoutSideBar")
+
+    <!-- TopNavBar -->
+    <header class="position-fixed top-0 end-0 bg-white border-bottom shadow-sm z-3" style="left: 260px; height: 64px;">
+        <div class="d-flex justify-content-between align-items-center h-100 px-4">
+            <div class="d-flex align-items-center flex-grow-1">
+                <div class="position-relative" style="width: 250px; transition: width 0.3s ease;">
+                    <span class="material-symbols-outlined position-absolute top-50 start-0 translate-middle-y ms-3 text-secondary" style="font-size: 20px;">search</span>
+                    <input class="form-control ps-5" placeholder="Proje ara..." type="text" />
+                </div>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <button class="btn btn-light rounded-circle p-2 position-relative">
+                    <span class="material-symbols-outlined d-block">notifications</span>
+                    <span class="position-absolute top-0 end-0 p-1 bg-danger border border-light rounded-circle"></span>
+                </button>
+                <div class="d-flex align-items-center gap-2 cursor-pointer p-1 rounded">
+                    <img class="rounded-circle border" style="width: 32px; height: 32px; object-fit: cover;" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6yXRTnH-5I1Y9lwG7rqqAY0wQL5_dLBuYOcikgkmsLDaBHwYkfCWL0xY6uJTFxRJdRh5zFQVZQqKBqItDpW0WgAIzWdThP1O0XZGlNu17J7fXLIMLYSKxo1TbKI_MJDcP9qnTq4Eq6B2EXVwU-6O6vhDRhhTPyzE7XZ_MHqEwnYePUC0qtQvXKr-V3yw6ed5flvo9fN2T3wFQbiHTttuv8mEBz7hzDbUqF2wLRRtrUu6gkcqpZ28i6znDrnHTjyqD9Y8re81xWk2O" />
+                    <span class="material-symbols-outlined text-secondary">expand_more</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="p-4" style="margin-left: 260px; padding-top: 80px !important; min-height: 100vh;">
+        <div class="mb-4">
+            <h1 class="h3 fw-bold text-dark">@ViewData["Title"]</h1>
+        </div>
+
+        @RenderBody()
+    </main>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        const searchInput = document.querySelector('input[type="text"]');
+        if (searchInput) {
+            searchInput.addEventListener('focus', () => {
+                searchInput.parentElement.style.width = '320px';
+            });
+            searchInput.addEventListener('blur', () => {
+                searchInput.parentElement.style.width = '250px';
+            });
+        }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+</html>

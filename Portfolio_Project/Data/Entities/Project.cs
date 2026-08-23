@@ -1,0 +1,24 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Portfolio_Project.Data.Entities
+{
+    public class Project
+    {
+        public int Id { get; set; }
+        [Required(ErrorMessage ="Görsel Url boş bırakılamaz")]
+        public string ImageUrl { get; set; }
+        [Required(ErrorMessage = "Proje adı boş bırakılamaz")]
+        [MinLength(3,ErrorMessage = "Proje adı en az 3 karakter olmalıdır.")]
+        public string Name { get; set; }
+
+        [Required(ErrorMessage = "Proje açıklaması boş bırakılamaz")]
+        [MaxLength(100,ErrorMessage = "Proje açıklaması en fazla 100 karakter olmalıdır.")]
+        public string Description { get; set; }
+
+        [Required(ErrorMessage = "GitHub Url boş bırakılamaz.")]
+        public string GithubUrl { get; set; }
+        public List<ProjectTechStack>? ProjectTechStacks { get; set; }
+
+
+    }
+}

@@ -1,0 +1,41 @@
+﻿@model Skills
+@{
+    ViewData["Title"] = "Yetenek Güncelle";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<div class="max-w-2xl mx-auto">
+    <div class="mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Yetenek Güncelle</h2>
+        <p class="text-sm text-gray-500">Mevcut teknik beceri veya teknoloji bilgilerini düzenleyin.</p>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+        <form method="post" action="/Skill/UpdateSkill" class="space-y-5">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Yetenek / Teknoloji Adı</label>
+                <input type="text" asp-for="Name" class="w-full px-4 py-2.5 rounded-lg border border-gray-200 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors text-sm" required />
+            </div>
+
+            <div class="flex items-center gap-3 pt-2">
+                <input type="checkbox" asp-for="IsActive" id="IsActive" class="w-4 h-4 text-indigo-600 rounded border-gray-300 focus:ring-indigo-500 transition-colors cursor-pointer" />
+                <label for="IsActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">
+                    Sitede Aktif Olsun
+                </label>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-gray-100">
+                <a href="/Skill/Index" class="px-4 py-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors">
+                    İptal
+                </a>
+                <button type="submit" class="px-5 py-2.5 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-all duration-200">
+                    Güncelle
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>

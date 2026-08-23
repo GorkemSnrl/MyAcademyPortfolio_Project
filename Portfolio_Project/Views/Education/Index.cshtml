@@ -1,0 +1,75 @@
+﻿@model List<Portfolio_Project.Data.Entities.Education>
+
+@{
+    ViewData["Title"] = "Eğitim Bilgileri";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<div class="p-6">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-gray-800">Eğitim Bilgileri Paneli</h2>
+        <a href="/Education/Create" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-4 py-2 rounded-lg transition-colors">
+            + Yeni Eğitim Ekle
+        </a>
+    </div>
+
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-100 text-gray-700 uppercase text-xs">
+                    <th class="p-4 border-b">#</th>
+                    <th class="p-4 border-b">Okul Adı</th>
+                    <th class="p-4 border-b">Bölüm / Alan</th>
+                    <th class="p-4 border-b">Yıl</th>
+                    <th class="p-4 border-b text-center">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 text-sm">
+                @foreach (var item in Model)
+                {
+                    <tr class="hover:bg-gray-50">
+                        <td class="p-4 font-bold">@item.Id</td>
+                        <td class="p-4 font-medium text-gray-900">@item.SchoolName</td>
+                        <td class="p-4 text-gray-600">@item.Department</td>
+                        <td class="p-4 text-gray-600">@item.StartYear - @item.GraduationYear</td>
+                        <td class="p-4 text-center space-x-2">
+                            <a href="/Education/Update/@item.Id" class="bg-amber-500 hover:bg-amber-600 text-white px-3 py-1.5 rounded transition-colors text-xs">
+                                Düzenle
+                            </a>
+                            <button onclick="deleteEducation(@item.Id)" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1.5 rounded transition-colors text-xs font-medium shadow-sm">
+                                Sil
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    function deleteEducation(id) {
+        Swal.fire({
+            title: 'Emin misiniz?',
+            text: "Bu eğitim kaydı kalıcı olarak silinecektir!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Evet, Sil!',
+            cancelButtonText: 'Vazgeç',
+            customClass: {
+                popup: 'rounded-xl',
+                confirmButton: 'px-4 py-2 rounded-lg font-semibold',
+                cancelButton: 'px-4 py-2 rounded-lg font-semibold'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                window.location.href = "/Education/Delete/" + id;
+            }
+        });
+    }
+</script>

@@ -1,0 +1,70 @@
+﻿@*
+   Admin Layout SideBar
+*@
+
+<aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-surface-lowest border-r border-outline-variant flex flex-col py-lg z-50">
+    <div class="px-md mb-xl">
+        <h2 class="font-h2 text-h2 font-bold text-primary">Portfolio Admin Paneli</h2>
+        <p class="text-on-surface-variant font-label-sm mt-xs">Yönetim Sayfası</p>
+    </div>
+    <nav class="flex-1 space-y-1">
+        <!-- Dashboard (Inactive) -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Dashboard/Index">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="font-label-md text-label-md">Dashboard</span>
+        </a>
+        <!-- Projects (Active) -->
+      <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Project/Index">
+        <span class="material-symbols-outlined">dashboard</span>
+        <span class="font-label-md text-label-md">Projelerim</span>
+        </a>
+        <!-- Categories -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/About/Index">
+            <span class="material-symbols-outlined">category</span>
+            <span class="font-label-md text-label-md">Hakkımızda</span>
+        </a>
+        <!-- Education -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Education/Index">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
+                <path d="M21.42 10.942a1.1 1.1 0 0 0-.02-2.022L13.1 4.22a2.3 2.3 0 0 0-2.2 0L2.6 8.92a1.1 1.1 0 0 0 0 2.02l2.3 1.18v4.3a2 2 0 0 0 1.16 1.82l5 2.32a2 2 0 0 0 1.88 0l5-2.32A2 2 0 0 0 19 16.42v-4.3z" />
+                <path d="M22 10v6" />
+            </svg>
+            <span class="font-label-md text-label-md">Eğitim Bilgileri</span>
+        </a>
+        <!-- Messages -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/UserMessage/Index">
+            <span class="material-symbols-outlined">mail</span>
+            <span class="font-label-md text-label-md">Kullanıcı Mesajları</span>
+            @if (ViewBag.UnreadCount != null && ViewBag.UnreadCount > 0)
+            {
+                <span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">
+                    @ViewBag.UnreadCount
+                </span>
+            }
+        </a>
+        <!-- Settings -->
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Skill/SKills">
+            <span class="material-symbols-outlined">settings</span>
+            <span class="font-label-md text-label-md">Yeteneklerim</span>
+        </a>
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Experience/Index">
+            <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="font-label-md text-label-md">Deneyim</span>
+        </a>
+        <a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-highest transition-colors duration-200 cursor-pointer active:opacity-80" href="/Auth/Logout">
+            <i class="fa fa-arrow-right"></i>
+            <span class="font-label-md text-label-md">Çıkış Yap</span>
+        </a>
+        
+    </nav>
+    <div class="mt-auto px-md flex items-center gap-md pt-lg border-t border-outline-variant">
+        <img class="w-10 h-10 rounded-full object-cover" data-alt="A professional headshot of a senior project manager with a friendly expression, wearing a navy blue blazer against a neutral office background. The lighting is soft and professional, emphasizing a modern corporate aesthetic with high-quality, high-key values." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlqBWu1p3aEq67qLFKu3y0UlRSj2DnWM__vm_crDnbFt0J1ysDUDdO844jg0nfKyChHiwtprZpN7CA3NUWKdHRFl9P8J1GJ028acIMqkkHcyPX3vP-AB-NprsvMmxoHSenYYR-g8W4k6DVuPAXSbNCH4DrEV4_2_GzRs1fGTBkJVgBqXOhs8AL0fYxwnpir9XR3RDD69DW37S4km1I3hj57im8Qkw3l9z73SC8C7_IOQ71vqx5-6vGnu6WDoQUdm9B06QEUJwZHz3V" />
+        <div>
+            <p class="font-label-md text-label-md font-bold text-on-surface">@ViewBag.fullname</p>
+            <p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-semibold">Admin</p>
+        </div>
+    </div>
+   
+</aside>

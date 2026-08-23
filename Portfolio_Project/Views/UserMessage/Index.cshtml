@@ -1,0 +1,67 @@
+﻿@model List<UserMessage>
+@{
+    ViewData["Title"] = "Kullanıcı Mesajları";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+}
+
+<div class="p-6">
+    
+    <div class="flex space-x-2 mb-4">
+        <a href="/UserMessage/Index" class="px-4 py-2 text-sm font-medium rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300">
+            Tümü
+        </a>
+        <a href="/UserMessage/Index?filter=unread" class="px-4 py-2 text-sm font-medium rounded-lg bg-blue-100 text-blue-700 hover:bg-blue-200">
+            Okunmayanlar
+        </a>
+        <a href="/UserMessage/Index?filter=read" class="px-4 py-2 text-sm font-medium rounded-lg bg-gray-100 text-gray-600 hover:bg-gray-200">
+            Okunanlar
+        </a>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <table class="w-full text-left border-collapse">
+            <thead class="bg-gray-50 border-b border-gray-100 text-xs font-semibold text-gray-500 uppercase tracking-wider">
+                <tr>
+                    <th class="p-4">DURUM</th>
+                    <th class="p-4">GÖNDEREN</th>
+                    <th class="p-4">KONU</th>
+                    <th class="p-4">MAİL</th>
+                    <th class="p-4 text-right">İŞLEMLER</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100 text-sm">
+                @foreach (var item in Model)
+                {
+                    <tr class="@(item.IsRead ? "bg-white" : "bg-blue-50/50 font-semibold")">
+                       
+                        <td class="p-4">
+                            @if (item.IsRead)
+                            {
+                                <span class="px-2 py-1 text-xs rounded-full bg-gray-100 text-gray-600">Okundu</span>
+                            }
+                            else
+                            {
+                                <span class="px-2 py-1 text-xs rounded-full bg-blue-100 text-blue-700">Yeni</span>
+                            }
+                        </td>
+
+                       
+                        <td class="p-4">@item.Name</td>
+                        <td class="p-4">@item.MessageBody</td>
+                        <td class="p-4">@item.Email</td>
+
+                        
+                        <td class="p-4 text-right space-x-2">
+                            <a href="/UserMessage/Detail/@item.Id" class="text-blue-600 hover:text-blue-800">
+                                Oku / Detay
+                            </a>
+                            <a href="/UserMessage/Delete/@item.Id" class="text-blue-600 hover:text-blue-800">
+                                Sil
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

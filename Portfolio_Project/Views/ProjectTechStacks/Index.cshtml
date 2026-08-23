@@ -1,0 +1,40 @@
+﻿@model List<ProjectTechStack>
+@{
+    ViewData["Title"] = "Proje Teknolojileri";
+    Layout = "~/Views/AdminLayout/Layout.cshtml";
+    int count = 0;
+}
+
+<div class="card shadow-sm border-0 my-3">
+    <div class="card-body">
+        <table class="table table-bordered table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 50px;" class="text-center">#</th>
+                    <th>Proje Adı</th>
+                    <th>Kullanılan Teknolojiler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var group in Model.GroupBy(x => x.Project.Name))
+                {
+                    count++;
+                    <tr>
+                        <td class="fw-bold text-center">@count</td>
+                        <td class="fw-semibold">@group.Key</td>
+                        <td>
+                            @foreach (var item in group)
+                            {
+                                <span class="badge bg-primary me-1 mb-1 fs-6">@item.TechStack.Name</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<a class="btn btn-primary shadow-sm" href="/ProjectTechStacks/Create">
+    Yeni Giriş Yap
+</a>
